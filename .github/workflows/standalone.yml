@@ -45,8 +45,11 @@ jobs:
       - name: Build core plugins
         run: npm run plugins:build-core
 
-      - name: Next build (webpack)
-        run: npx next build --webpack
+      # Next 16 defaults to Turbopack, which is what `npm run build` uses in CI.
+      # `--webpack` is not usable here: webpack fails the client trace with
+      # "UnhandledSchemeError: Reading from node:crypto is not handled" (src/core/coverage.ts).
+      - name: Next build
+        run: npx next build
 
       - name: Assemble standalone payload
         run: node scripts/build-server.mjs
